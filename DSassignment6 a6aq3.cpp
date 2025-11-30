@@ -1,0 +1,5 @@
+#include <iostream>
+using namespace std;
+struct Node{int data;Node*next;Node*prev;};
+class DLL{Node*head;public:DLL(){head=NULL;}void insert(int d){Node*n=new Node; n->data=d; n->next=NULL; n->prev=NULL; if(!head){ head=n; return;} Node*t=head; while(t->next) t=t->next; t->next=n; n->prev=t;}Node*reverseGroup(Node*h,int k){ Node*curr=h; Node*prev=NULL; Node*next=NULL; int count=0; while(curr && count<k){ next=curr->next; curr->next=prev; curr->prev=next; prev=curr; curr=next; count++; } if(next) { h->next = reverseGroup(next,k); if(h->next) h->next->prev = h; } return prev; } void reverseK(int k){ head = reverseGroup(head,k); } void display(){ Node*t=head; if(!t){ cout<<\"Empty\"<<endl; return;} while(t){ cout<<t->data<<\" \"; t=t->next; } cout<<endl; }};
+int main(){ DLL d; int n,k,v; cout<<\"Enter n and k:\"; cin>>n>>k; for(int i=0;i<n;i++){ cin>>v; d.insert(v);} d.reverseK(k); d.display(); return 0;}
